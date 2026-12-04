@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Đồng hồ đếm ngược 10 phút với nút tạm dừng và đặt lại.">
+    <title>Đồng hồ đếm ngược — Góc Nhỏ</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Góc Nhỏ - Trang chủ">
+        <span class="brand-mark" aria-hidden="true">g.</span>
+        <span>góc nhỏ</span>
+      </a>
+      <span class="header-note">Một khoảng thời gian cho riêng bạn</span>
+    </header>
+
+    <main class="timer-page">
+      <section class="timer-card" aria-labelledby="timer-title">
+        <p class="eyebrow">TẬP TRUNG / 10 PHÚT</p>
+        <h1 id="timer-title">Đồng hồ<br><span>đếm ngược.</span></h1>
+        <p class="timer-description">Hít thở sâu, chọn một việc và bắt đầu nhé.</p>
+
+        <div class="countdown-display">
+          <span class="countdown-time" id="countdown-time" role="timer" aria-label="Còn 10 phút" aria-live="off">10:00</span>
+        </div>
+
+        <p class="timer-status" id="timer-status" role="status" aria-live="polite">Đồng hồ đang chạy.</p>
+        <div class="timer-controls">
+          <button class="timer-button timer-button-primary" id="pause-button" type="button">Tạm dừng</button>
+          <button class="timer-button timer-button-secondary" id="reset-button" type="button">Làm lại</button>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="timer-dialog" id="finish-dialog" aria-labelledby="dialog-title">
+      <div class="timer-dialog-content">
+        <p class="eyebrow">HẾT GIỜ</p>
+        <h2 id="dialog-title">Bạn đã hoàn thành 10 phút.</h2>
+        <p>Hãy nghỉ ngơi một chút trước khi bắt đầu việc tiếp theo.</p>
+        <div class="timer-controls">
+          <button class="timer-button timer-button-secondary" id="close-dialog-button" type="button">Đóng</button>
+          <button class="timer-button timer-button-primary" id="restart-dialog-button" type="button">Đếm lại</button>
+        </div>
+      </div>
+    </dialog>
+
+    <footer class="site-footer">
+      <span>góc nhỏ — chậm lại một chút.</span>
+      <a class="admin-link" href="admin.html">Quản trị</a>
+    </footer>
+  </body>
+</html>
