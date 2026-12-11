@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài tập K5: Kéo thả</title>
+  <style>
+    body {
+      min-height: 100vh;
+      margin: 0;
+      overflow: hidden;
+      background: #f4f4f5;
+      color: #18181b;
+      font-family: Arial, sans-serif;
+    }
+
+    h1,
+    p {
+      text-align: center;
+    }
+
+    #draggable {
+      position: fixed;
+      top: 150px;
+      left: 80px;
+      display: grid;
+      width: 140px;
+      height: 100px;
+      place-items: center;
+      border-radius: 0.5rem;
+      background: #2563eb;
+      color: #fff;
+      cursor: grab;
+      user-select: none;
+    }
+
+    #draggable:active {
+      cursor: grabbing;
+    }
+  </style>
+</head>
+<body>
+  <h1>Kéo thả phần tử</h1>
+  <p>Nhấn giữ vào ô màu xanh, kéo đến vị trí mới rồi thả chuột.</p>
+  <div id="draggable">Kéo tôi</div>
+
+  <script>
+    const draggable = document.querySelector("#draggable");
+    let isDragging = false;
+    let offsetX = 0;
+    let offsetY = 0;
+
+    draggable.addEventListener("mousedown", (event) => {
+      isDragging = true;
+      const bounds = draggable.getBoundingClientRect();
+      offsetX = event.clientX - bounds.left;
+      offsetY = event.clientY - bounds.top;
+      event.preventDefault();
+    });
+
+    document.addEventListener("mousemove", (event) => {
+      if (!isDragging) {
+        return;
+      }
+
+      draggable.style.left = `${event.clientX - offsetX}px`;
+      draggable.style.top = `${event.clientY - offsetY}px`;
+    });
+
+    document.addEventListener("mouseup", () => {
+      isDragging = false;
+    });
+  </script>
+</body>
+</html>

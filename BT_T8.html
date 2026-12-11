@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài tập T8: Tạo bảng cửu chương</title>
+  <style>
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      background: #f4f4f5;
+      color: #18181b;
+      font-family: Arial, sans-serif;
+    }
+
+    main {
+      text-align: center;
+    }
+
+    #multiplication-table {
+      padding: 1rem 2rem;
+      border-radius: 0.5rem;
+      background: #fff;
+      box-shadow: 0 2px 8px #0000001a;
+      text-align: left;
+    }
+
+    #multiplication-table p {
+      margin: 0.5rem 0;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Bảng cửu chương số 7</h1>
+    <form id="number-form">
+      <label for="number-input">Nhập số cần tính:</label>
+      <input id="number-input" type="number" step="1" value="7" required>
+      <button type="submit">Tạo bảng</button>
+    </form>
+    <p id="error" role="status" aria-live="polite"></p>
+    <div id="multiplication-table" aria-label="Bảng cửu chương số 7"></div>
+  </main>
+
+  <script>
+    const numberForm = document.querySelector("#number-form");
+    const numberInput = document.querySelector("#number-input");
+    const heading = document.querySelector("h1");
+    const table = document.querySelector("#multiplication-table");
+    const error = document.querySelector("#error");
+
+    function displayTable(number) {
+      heading.textContent = `Bảng cửu chương số ${number}`;
+      table.setAttribute("aria-label", `Bảng cửu chương số ${number}`);
+      table.replaceChildren();
+
+      for (let multiplier = 1; multiplier <= 10; multiplier += 1) {
+        const row = document.createElement("p");
+        row.textContent = `${number} x ${multiplier} = ${number * multiplier}`;
+        table.append(row);
+      }
+
+      error.textContent = "";
+    }
+
+    numberForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const number = numberInput.valueAsNumber;
+
+      if (!Number.isInteger(number)) {
+        table.replaceChildren();
+        error.textContent = "Vui lòng nhập một số nguyên hợp lệ.";
+        return;
+      }
+
+      displayTable(number);
+    });
+
+    displayTable(numberInput.valueAsNumber);
+  </script>
+</body>
+</html>

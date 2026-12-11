@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý lịch hẹn | CarePoint</title>
+  <link rel="stylesheet" href="phong-kham.css">
+  <script src="clinic.js" defer></script>
+  <script src="quan-ly-lich.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="CarePoint - Trang chủ"><span class="brand-mark" aria-hidden="true">+</span><span>CarePoint<small>PHÒNG KHÁM ĐA KHOA</small></span></a>
+    <nav class="main-nav" aria-label="Điều hướng chính"><a href="index.html">Trang chủ</a><a href="dat-lich.html">Đặt lịch</a><a href="ho-so.html">Lịch của tôi</a><a class="active" href="quan-ly-lich.html">Quản lý</a></nav>
+  </header>
+  <main class="page-main admin-main">
+    <div class="page-heading">
+      <div><p class="eyebrow">KHÔNG GIAN QUẢN TRỊ</p><h1>Quản lý lịch hẹn</h1><p class="page-intro">Tra cứu, cập nhật trạng thái và sắp xếp lịch khám.</p></div>
+      <a class="button button-primary heading-button" href="dat-lich.html">＋ <span>Đặt lịch mới</span></a>
+    </div>
+    <section class="stat-grid" aria-label="Tổng quan lịch hẹn">
+      <article class="stat-card"><span>Tổng lịch hẹn</span><strong id="stat-total">0</strong><small>Đã ghi nhận</small></article>
+      <article class="stat-card"><span>Chờ xác nhận</span><strong id="stat-pending">0</strong><small>Cần được xử lý</small></article>
+      <article class="stat-card"><span>Đã xác nhận</span><strong id="stat-confirmed">0</strong><small>Sẵn sàng tiếp đón</small></article>
+      <article class="stat-card"><span>Đã hủy</span><strong id="stat-cancelled">0</strong><small>Lịch không còn hiệu lực</small></article>
+    </section>
+    <section class="panel schedule-panel">
+      <div class="schedule-heading"><div><h2>Danh sách lịch hẹn</h2><p id="results-count">Đang hiển thị 0 lịch hẹn</p></div></div>
+      <div class="table-toolbar">
+        <label class="search-control" for="appointment-search"><span aria-hidden="true">⌕</span><input id="appointment-search" type="search" placeholder="Tìm số điện thoại hoặc mã lịch..." autocomplete="off"></label>
+        <label class="sort-control" for="date-sort"><span>Sắp xếp ngày</span><select id="date-sort"><option value="ascending">Gần nhất trước</option><option value="descending">Xa nhất trước</option></select></label>
+      </div>
+      <p class="inline-message" id="admin-message" role="status" aria-live="polite"></p>
+      <div class="table-scroll">
+        <table class="appointment-table">
+          <thead><tr><th>Mã lịch hẹn</th><th>Bệnh nhân</th><th>Số điện thoại</th><th>Khoa</th><th>Ngày &amp; giờ khám</th><th>Trạng thái</th></tr></thead>
+          <tbody id="appointment-rows"></tbody>
+        </table>
+      </div>
+      <div class="empty-state" id="empty-state" hidden><span aria-hidden="true">▤</span><h3>Chưa có lịch hẹn phù hợp</h3><p>Thử thay đổi từ khóa tìm kiếm hoặc tạo lịch hẹn mới.</p><a href="dat-lich.html" class="button button-secondary">Đặt lịch khám</a></div>
+    </section>
+  </main>
+  <footer class="site-footer"><span>CarePoint · Bảng quản lý lịch hẹn</span><a href="index.html">Về trang chủ <span aria-hidden="true">→</span></a></footer>
+</body>
+</html>

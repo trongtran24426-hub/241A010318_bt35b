@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài tập K7: Hiệu ứng Parallax Scrolling</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 250vh;
+      margin: 0;
+      color: #18181b;
+      font-family: Arial, sans-serif;
+    }
+
+    #parallax-background {
+      position: fixed;
+      z-index: 0;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 140vh;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      width: min(100% - 2rem, 48rem);
+      margin: 0 auto;
+      padding: 3rem 0;
+    }
+
+    .panel {
+      min-height: 55vh;
+      margin: 2rem 0;
+      padding: 2rem;
+      border-radius: 0.75rem;
+      background: rgb(255 255 255 / 85%);
+      box-shadow: 0 4px 16px rgb(0 0 0 / 12%);
+    }
+  </style>
+</head>
+<body>
+  <div id="parallax-background" aria-hidden="true">
+    <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#7dd3fc" />
+          <stop offset="100%" stop-color="#fef3c7" />
+        </linearGradient>
+      </defs>
+      <rect width="1600" height="1000" fill="url(#sky)" />
+      <circle cx="1250" cy="210" r="95" fill="#fde68a" />
+      <path d="M0 620 300 260 590 620 900 190 1300 620 1500 350 1600 480 1600 1000 0 1000Z" fill="#94a3b8" />
+      <path d="M0 730 350 440 650 730 1020 390 1370 730 1600 500 1600 1000 0 1000Z" fill="#64748b" />
+      <path d="M0 820 280 610 560 820 890 570 1190 820 1460 600 1600 700 1600 1000 0 1000Z" fill="#166534" />
+    </svg>
+  </div>
+
+  <main class="content">
+    <section class="panel">
+      <h1>Hiệu ứng Parallax Scrolling</h1>
+      <p>Cuộn trang để thấy hình nền di chuyển chậm hơn nội dung.</p>
+    </section>
+    <section class="panel">
+      <h2>Nội dung thứ hai</h2>
+      <p>JavaScript dịch chuyển lớp hình nền theo vị trí cuộn, tạo cảm giác chiều sâu.</p>
+    </section>
+    <section class="panel">
+      <h2>Nội dung thứ ba</h2>
+      <p>Tiếp tục cuộn để quan sát hiệu ứng parallax.</p>
+    </section>
+  </main>
+
+  <script>
+    const parallaxBackground = document.querySelector("#parallax-background");
+
+    function updateParallax() {
+      parallaxBackground.style.transform = `translateY(${-window.scrollY * 0.25}px)`;
+    }
+
+    window.addEventListener("scroll", updateParallax, { passive: true });
+    updateParallax();
+  </script>
+</body>
+</html>

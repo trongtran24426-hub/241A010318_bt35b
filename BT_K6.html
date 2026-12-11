@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài tập K6: Xử lý sự kiện bàn phím</title>
+  <style>
+    body {
+      min-height: 100vh;
+      margin: 0;
+      overflow: hidden;
+      background: #f4f4f5;
+      color: #18181b;
+      font-family: Arial, sans-serif;
+    }
+
+    h1,
+    p {
+      text-align: center;
+    }
+
+    #moving-box {
+      position: absolute;
+      top: 200px;
+      left: 50%;
+      display: grid;
+      width: 120px;
+      height: 100px;
+      place-items: center;
+      border-radius: 0.5rem;
+      background: #2563eb;
+      color: #fff;
+      transform: translateX(-50%);
+    }
+  </style>
+</head>
+<body>
+  <h1>Di chuyển bằng bàn phím</h1>
+  <p>Nhấn phím mũi tên lên hoặc xuống để di chuyển khối.</p>
+  <div id="moving-box">Di chuyển tôi</div>
+
+  <script>
+    const movingBox = document.querySelector("#moving-box");
+    let positionY = 200;
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowUp" && event.key !== "ArrowDown") {
+        return;
+      }
+
+      event.preventDefault();
+      const maxPosition = Math.max(0, window.innerHeight - movingBox.offsetHeight);
+
+      if (event.key === "ArrowUp") {
+        positionY = Math.max(0, positionY - 10);
+      } else {
+        positionY = Math.min(maxPosition, positionY + 10);
+      }
+
+      movingBox.style.top = `${positionY}px`;
+    });
+  </script>
+</body>
+</html>

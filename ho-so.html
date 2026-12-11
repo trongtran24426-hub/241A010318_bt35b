@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lịch hẹn của tôi | CarePoint</title>
+  <link rel="stylesheet" href="phong-kham.css">
+  <script src="clinic.js" defer></script>
+  <script src="ho-so.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="CarePoint - Trang chủ"><span class="brand-mark" aria-hidden="true">+</span><span>CarePoint<small>PHÒNG KHÁM ĐA KHOA</small></span></a>
+    <nav class="main-nav" aria-label="Điều hướng chính"><a href="index.html">Trang chủ</a><a href="dat-lich.html">Đặt lịch</a><a class="active" href="ho-so.html">Lịch của tôi</a><a href="quan-ly-lich.html">Quản lý</a></nav>
+  </header>
+  <main class="page-main lookup-main">
+    <div class="page-heading">
+      <div><p class="eyebrow">CỔNG THÔNG TIN BỆNH NHÂN</p><h1>Lịch hẹn của tôi</h1><p class="page-intro">Nhập số điện thoại đã dùng khi đặt lịch để tra cứu hoặc quản lý lịch khám.</p></div>
+      <div class="heading-mark" aria-hidden="true">⌕</div>
+    </div>
+    <section class="panel lookup-panel">
+      <form id="lookup-form" class="lookup-form">
+        <label for="lookup-phone">Số điện thoại đăng ký</label>
+        <div class="lookup-controls"><input id="lookup-phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="Nhập số điện thoại gồm 10 chữ số" pattern="0[0-9]{9}" required><button class="button button-primary" type="submit">Tra cứu lịch</button></div>
+        <p class="inline-message" id="lookup-message" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+    <section class="lookup-results" id="lookup-results" aria-live="polite" hidden>
+      <div class="schedule-heading"><div><p class="eyebrow">KẾT QUẢ TRA CỨU</p><h2 id="lookup-heading">Lịch hẹn của bạn</h2></div></div>
+      <div class="patient-appointment-list" id="patient-appointment-list"></div>
+    </section>
+    <aside class="lookup-tip"><span class="aside-icon" aria-hidden="true">i</span><p><b>Lưu ý:</b> Bạn có thể chủ động hủy lịch ở trạng thái “Chờ xác nhận”. Để thay đổi lịch đã xác nhận, vui lòng liên hệ phòng khám.</p></aside>
+  </main>
+  <dialog class="result-dialog" id="lookup-dialog" aria-labelledby="lookup-dialog-title">
+    <div class="dialog-symbol dialog-symbol-warning" aria-hidden="true">!</div>
+    <p class="eyebrow">HỦY LỊCH HẸN</p>
+    <h2 id="lookup-dialog-title">Bạn muốn hủy lịch này?</h2>
+    <p id="cancel-description">Lịch hẹn sẽ được chuyển sang trạng thái đã hủy.</p>
+    <div class="dialog-actions"><button class="button button-quiet" id="cancel-dismiss" type="button">Giữ lịch</button><button class="button button-danger" id="cancel-confirm" type="button">Xác nhận hủy</button></div>
+  </dialog>
+  <footer class="site-footer"><span>CarePoint · Chăm sóc chu đáo cho từng bệnh nhân</span><a href="dat-lich.html">Đặt lịch khám <span aria-hidden="true">→</span></a></footer>
+</body>
+</html>

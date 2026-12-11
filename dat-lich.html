@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đặt lịch khám | CarePoint</title>
+  <link rel="stylesheet" href="phong-kham.css">
+  <script src="clinic.js" defer></script>
+  <script src="dat-lich.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="CarePoint - Trang chủ"><span class="brand-mark" aria-hidden="true">+</span><span>CarePoint<small>PHÒNG KHÁM ĐA KHOA</small></span></a>
+    <nav class="main-nav" aria-label="Điều hướng chính"><a href="index.html">Trang chủ</a><a class="active" href="dat-lich.html">Đặt lịch</a><a href="ho-so.html">Lịch của tôi</a><a href="quan-ly-lich.html">Quản lý</a></nav>
+  </header>
+  <main class="page-main">
+    <div class="page-heading">
+      <div><p class="eyebrow">ĐẶT LỊCH TRỰC TUYẾN</p><h1>Đặt lịch khám</h1><p class="page-intro">Vui lòng cung cấp thông tin để chúng tôi chuẩn bị tốt nhất cho buổi khám của bạn.</p></div>
+      <div class="heading-mark" aria-hidden="true">＋</div>
+    </div>
+    <div class="form-layout">
+      <form class="panel appointment-form" id="booking-form">
+        <h2>Thông tin bệnh nhân</h2>
+        <p class="form-note">Các trường có dấu <span class="required-mark">*</span> là bắt buộc.</p>
+        <div class="field-grid">
+          <div class="field">
+            <label for="patient-name">Họ và tên <span class="required-mark">*</span></label>
+            <input id="patient-name" name="name" type="text" autocomplete="name" placeholder="Nguyễn Văn An" required maxlength="100">
+          </div>
+          <div class="field">
+            <label for="patient-phone">Số điện thoại <span class="required-mark">*</span></label>
+            <input id="patient-phone" name="phone" type="tel" autocomplete="tel" inputmode="numeric" placeholder="0912345678" pattern="0[0-9]{9}" title="Số điện thoại gồm 10 chữ số và bắt đầu bằng số 0." required>
+          </div>
+          <div class="field">
+            <label for="patient-email">Email <span class="required-mark">*</span></label>
+            <input id="patient-email" name="email" type="email" autocomplete="email" placeholder="ban@example.com" required maxlength="150">
+          </div>
+          <div class="field">
+            <label for="department">Khoa khám <span class="required-mark">*</span></label>
+            <select id="department" name="department" required>
+              <option value="">Chọn chuyên khoa</option>
+              <option value="Nội">Nội</option>
+              <option value="Ngoại">Ngoại</option>
+              <option value="Nhi">Nhi</option>
+              <option value="Răng Hàm Mặt">Răng Hàm Mặt</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="visit-date">Ngày khám <span class="required-mark">*</span></label>
+            <input id="visit-date" name="date" type="date" required>
+          </div>
+          <div class="field">
+            <label for="visit-time">Khung giờ khám <span class="required-mark">*</span></label>
+            <select id="visit-time" name="time" required>
+              <option value="">Chọn khung giờ</option>
+              <optgroup label="Buổi sáng · 08:00 – 11:30">
+                <option value="08:00 - 09:00">08:00 – 09:00</option>
+                <option value="09:00 - 10:00">09:00 – 10:00</option>
+                <option value="10:00 - 11:30">10:00 – 11:30</option>
+              </optgroup>
+              <optgroup label="Buổi chiều · 13:30 – 17:00">
+                <option value="13:30 - 15:00">13:30 – 15:00</option>
+                <option value="15:00 - 17:00">15:00 – 17:00</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="field field-full">
+            <label for="symptoms">Triệu chứng bệnh <span class="required-mark">*</span></label>
+            <textarea id="symptoms" name="symptoms" rows="4" placeholder="Mô tả ngắn gọn triệu chứng của bạn..." required maxlength="1000"></textarea>
+          </div>
+        </div>
+        <p class="inline-message" id="booking-message" role="status" aria-live="polite"></p>
+        <button class="button button-primary form-submit" type="submit">Xác nhận đặt lịch <span aria-hidden="true">→</span></button>
+      </form>
+      <aside class="booking-aside">
+        <div class="aside-card">
+          <span class="aside-icon" aria-hidden="true">♡</span>
+          <h2>Lịch khám thuận tiện</h2>
+          <p>Chọn khung giờ phù hợp. Mã lịch hẹn sẽ được gửi ngay sau khi bạn hoàn tất đăng ký.</p>
+          <ul class="check-list"><li>Không chọn ngày đã qua</li><li>Nhận mã lịch hẹn tức thì</li><li>Tra cứu lịch bằng số điện thoại</li></ul>
+        </div>
+        <a class="aside-link" href="ho-so.html">Đã đặt lịch? Tra cứu lịch hẹn <span aria-hidden="true">→</span></a>
+      </aside>
+    </div>
+  </main>
+  <dialog class="result-dialog" id="booking-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-symbol" id="dialog-symbol" aria-hidden="true">✓</div>
+    <p class="eyebrow">THÔNG BÁO</p>
+    <h2 id="dialog-title">Đặt lịch thành công</h2>
+    <p id="dialog-message">Lịch hẹn của bạn đã được lưu.</p>
+    <div class="booking-code-box" id="booking-code-box"><span>Mã lịch hẹn</span><strong id="booking-code"></strong></div>
+    <button class="button button-primary dialog-close" id="dialog-close" type="button">Đóng</button>
+  </dialog>
+  <footer class="site-footer"><span>CarePoint · Thông tin được lưu trên thiết bị của bạn.</span><a href="index.html">Về trang chủ <span aria-hidden="true">→</span></a></footer>
+</body>
+</html>

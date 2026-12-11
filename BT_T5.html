@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài tập T5: Đồng hồ đếm ngược</title>
+  <style>
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      background: #f4f4f5;
+      color: #18181b;
+      font-family: Arial, sans-serif;
+    }
+
+    main {
+      text-align: center;
+    }
+
+    #countdown {
+      font-size: 4rem;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Đồng hồ đếm ngược</h1>
+    <p id="countdown" role="timer" aria-live="off">10</p>
+    <p id="status" aria-live="polite">Đang đếm ngược...</p>
+  </main>
+
+  <script>
+    let remainingSeconds = 10;
+    const countdownDisplay = document.querySelector("#countdown");
+    const statusDisplay = document.querySelector("#status");
+
+    const countdownInterval = setInterval(() => {
+      remainingSeconds -= 1;
+      countdownDisplay.textContent = remainingSeconds;
+
+      if (remainingSeconds === 0) {
+        clearInterval(countdownInterval);
+        statusDisplay.textContent = "Hết giờ!";
+      }
+    }, 1000);
+  </script>
+</body>
+</html>

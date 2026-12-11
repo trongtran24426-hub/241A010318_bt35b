@@ -1,55 +1,78 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Đồng hồ đếm ngược 10 phút với nút tạm dừng và đặt lại.">
-    <title>Đồng hồ đếm ngược — Góc Nhỏ</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
-  </head>
-  <body>
-    <header class="site-header">
-      <a class="brand" href="#" aria-label="Góc Nhỏ - Trang chủ">
-        <span class="brand-mark" aria-hidden="true">g.</span>
-        <span>góc nhỏ</span>
-      </a>
-      <span class="header-note">Một khoảng thời gian cho riêng bạn</span>
-    </header>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f8f6">
+  <title>CarePoint | Trang chủ</title>
+  <link rel="stylesheet" href="phong-kham.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="CarePoint - Trang chủ">
+      <span class="brand-mark" aria-hidden="true">+</span>
+      <span>CarePoint<small>PHÒNG KHÁM ĐA KHOA</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Điều hướng chính">
+      <a class="active" href="index.html">Trang chủ</a>
+      <a href="dat-lich.html">Đặt lịch</a>
+      <a href="ho-so.html">Lịch của tôi</a>
+      <a href="quan-ly-lich.html">Quản lý</a>
+    </nav>
+  </header>
 
-    <main class="timer-page">
-      <section class="timer-card" aria-labelledby="timer-title">
-        <p class="eyebrow">TẬP TRUNG / 10 PHÚT</p>
-        <h1 id="timer-title">Đồng hồ<br><span>đếm ngược.</span></h1>
-        <p class="timer-description">Hít thở sâu, chọn một việc và bắt đầu nhé.</p>
-
-        <div class="countdown-display">
-          <span class="countdown-time" id="countdown-time" role="timer" aria-label="Còn 10 phút" aria-live="off">10:00</span>
+  <main class="home-main">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">CHĂM SÓC SỨC KHỎE, AN TÂM MỖI NGÀY</p>
+        <h1>Chăm sóc tận tâm.<br><span>Sức khỏe vẹn toàn.</span></h1>
+        <p class="hero-description">Đặt lịch khám dễ dàng, theo dõi lịch hẹn thuận tiện cùng đội ngũ y tế luôn sẵn sàng đồng hành với bạn.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="dat-lich.html">Đặt lịch khám <span aria-hidden="true">→</span></a>
+          <a class="button button-quiet" href="ho-so.html">Tra cứu lịch hẹn</a>
         </div>
-
-        <p class="timer-status" id="timer-status" role="status" aria-live="polite">Đồng hồ đang chạy.</p>
-        <div class="timer-controls">
-          <button class="timer-button timer-button-primary" id="pause-button" type="button">Tạm dừng</button>
-          <button class="timer-button timer-button-secondary" id="reset-button" type="button">Làm lại</button>
-        </div>
-      </section>
-    </main>
-
-    <dialog class="timer-dialog" id="finish-dialog" aria-labelledby="dialog-title">
-      <div class="timer-dialog-content">
-        <p class="eyebrow">HẾT GIỜ</p>
-        <h2 id="dialog-title">Bạn đã hoàn thành 10 phút.</h2>
-        <p>Hãy nghỉ ngơi một chút trước khi bắt đầu việc tiếp theo.</p>
-        <div class="timer-controls">
-          <button class="timer-button timer-button-secondary" id="close-dialog-button" type="button">Đóng</button>
-          <button class="timer-button timer-button-primary" id="restart-dialog-button" type="button">Đếm lại</button>
-        </div>
+        <div class="trust-note"><span class="trust-dot"></span> Chăm sóc chu đáo, quy trình đơn giản</div>
       </div>
-    </dialog>
+      <div class="hero-art" aria-label="Minh họa chăm sóc sức khỏe">
+        <div class="art-orbit orbit-one"></div>
+        <div class="art-orbit orbit-two"></div>
+        <div class="art-card">
+          <div class="doctor-avatar" aria-hidden="true">✚</div>
+          <span class="art-caption">Luôn đồng hành cùng bạn</span>
+          <span class="art-subcaption">Đặt lịch chỉ trong vài bước</span>
+        </div>
+        <div class="float-badge badge-calendar"><span aria-hidden="true">▦</span><span>Lịch khám<br><b>linh hoạt</b></span></div>
+        <div class="float-badge badge-heart"><span aria-hidden="true">♡</span><span>Ưu tiên<br><b>sức khỏe</b></span></div>
+      </div>
+    </section>
 
-    <footer class="site-footer">
-      <span>góc nhỏ — chậm lại một chút.</span>
-      <a class="admin-link" href="admin.html">Quản trị</a>
-    </footer>
-  </body>
+    <section class="portal-section" aria-labelledby="portal-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">DỊCH VỤ TRỰC TUYẾN</p><h2 id="portal-title">Bạn cần hỗ trợ gì?</h2></div>
+        <p>Chọn tiện ích phù hợp để bắt đầu.</p>
+      </div>
+      <div class="portal-grid">
+        <a class="portal-card" href="dat-lich.html">
+          <span class="portal-icon icon-green" aria-hidden="true">＋</span>
+          <span class="portal-card-title">Đặt lịch khám</span>
+          <span class="portal-card-copy">Chọn chuyên khoa và khung giờ thuận tiện.</span>
+          <span class="portal-link">Đặt lịch ngay <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="portal-card" href="ho-so.html">
+          <span class="portal-icon icon-blue" aria-hidden="true">⌕</span>
+          <span class="portal-card-title">Lịch hẹn của tôi</span>
+          <span class="portal-card-copy">Tra cứu hoặc hủy lịch đang chờ xác nhận.</span>
+          <span class="portal-link">Tra cứu lịch <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="portal-card" href="quan-ly-lich.html">
+          <span class="portal-icon icon-gold" aria-hidden="true">▤</span>
+          <span class="portal-card-title">Quản lý lịch hẹn</span>
+          <span class="portal-card-copy">Dành cho bác sĩ và quản trị viên.</span>
+          <span class="portal-link">Mở quản lý <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><span>CarePoint · Đồng hành vì sức khỏe của bạn</span><a href="bt39.html">Bài tập 39 <span aria-hidden="true">→</span></a></footer>
+</body>
 </html>

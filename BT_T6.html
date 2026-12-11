@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài tập T6: Kiểm tra số chẵn/lẻ</title>
+  <style>
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      background: #f4f4f5;
+      color: #18181b;
+      font-family: Arial, sans-serif;
+    }
+
+    main {
+      text-align: center;
+    }
+
+    input,
+    button {
+      padding: 0.6rem 0.8rem;
+      font-size: 1rem;
+    }
+
+    button {
+      border: 0;
+      border-radius: 0.3rem;
+      background: #2563eb;
+      color: #fff;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Kiểm tra số chẵn/lẻ</h1>
+    <form id="number-form">
+      <label for="number-input">Nhập một số nguyên:</label>
+      <input id="number-input" type="number" step="1" required>
+      <button type="submit">Kiểm tra</button>
+    </form>
+    <p id="result" role="status" aria-live="polite"></p>
+  </main>
+
+  <script>
+    const numberForm = document.querySelector("#number-form");
+    const numberInput = document.querySelector("#number-input");
+    const result = document.querySelector("#result");
+
+    numberForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const number = numberInput.valueAsNumber;
+
+      if (!Number.isInteger(number)) {
+        result.textContent = "Vui lòng nhập một số nguyên hợp lệ.";
+        return;
+      }
+
+      result.textContent = number % 2 === 0 ? "Số chẵn" : "Số lẻ";
+    });
+  </script>
+</body>
+</html>

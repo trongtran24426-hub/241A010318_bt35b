@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài tập T7: Tính tổng mảng</title>
+  <style>
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      background: #f4f4f5;
+      color: #18181b;
+      font-family: Arial, sans-serif;
+    }
+
+    main {
+      text-align: center;
+    }
+
+    input,
+    button {
+      padding: 0.6rem 0.8rem;
+      font-size: 1rem;
+    }
+
+    button {
+      border: 0;
+      border-radius: 0.3rem;
+      background: #2563eb;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    #sum {
+      color: #2563eb;
+      font-size: 2rem;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Tính tổng mảng</h1>
+    <form id="array-form">
+      <label for="array-input">Nhập các số, phân tách bằng dấu phẩy:</label>
+      <input id="array-input" type="text" value="1, 5, 10, 2" required>
+      <button type="submit">Tính tổng</button>
+    </form>
+    <p>Mảng: <span id="numbers">[1, 5, 10, 2]</span></p>
+    <p>Tổng các phần tử: <span id="sum"></span></p>
+    <p id="error" role="status" aria-live="polite"></p>
+  </main>
+
+  <script>
+    const arrayForm = document.querySelector("#array-form");
+    const arrayInput = document.querySelector("#array-input");
+    const numbersDisplay = document.querySelector("#numbers");
+    const sumDisplay = document.querySelector("#sum");
+    const errorDisplay = document.querySelector("#error");
+
+    function calculateSum(value) {
+      const entries = value.split(",").map((entry) => entry.trim());
+
+      if (entries.some((entry) => entry === "")) {
+        return null;
+      }
+
+      const numbers = entries.map(Number);
+
+      if (numbers.some((number) => !Number.isFinite(number))) {
+        return null;
+      }
+
+      return numbers;
+    }
+
+    function displaySum(numbers) {
+      numbersDisplay.textContent = `[${numbers.join(", ")}]`;
+      sumDisplay.textContent = numbers.reduce((sum, number) => sum + number, 0);
+      errorDisplay.textContent = "";
+    }
+
+    arrayForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const numbers = calculateSum(arrayInput.value);
+
+      if (numbers === null) {
+        numbersDisplay.textContent = "";
+        sumDisplay.textContent = "";
+        errorDisplay.textContent = "Vui lòng nhập các số hợp lệ, phân tách bằng dấu phẩy.";
+        return;
+      }
+
+      displaySum(numbers);
+    });
+
+    displaySum(calculateSum(arrayInput.value));
+  </script>
+</body>
+</html>

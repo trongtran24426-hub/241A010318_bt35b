@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài tập K4: Phân trang danh sách</title>
+  <style>
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      background: #f4f4f5;
+      color: #18181b;
+      font-family: Arial, sans-serif;
+    }
+
+    main {
+      width: min(100% - 2rem, 32rem);
+    }
+
+    h1,
+    #page-info {
+      text-align: center;
+    }
+
+    #item-list {
+      padding: 0;
+      list-style: none;
+    }
+
+    #item-list li {
+      padding: 0.7rem;
+      border-bottom: 1px solid #d4d4d8;
+    }
+
+    #pagination {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    #pagination button {
+      padding: 0.5rem 0.8rem;
+      border: 1px solid #2563eb;
+      border-radius: 0.3rem;
+      background: #fff;
+      color: #2563eb;
+      cursor: pointer;
+    }
+
+    #pagination button.active {
+      background: #2563eb;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Phân trang danh sách</h1>
+    <ul id="item-list" aria-live="polite"></ul>
+    <p id="page-info" aria-live="polite"></p>
+    <nav id="pagination" aria-label="Điều hướng phân trang"></nav>
+  </main>
+
+  <script>
+    const items = Array.from({ length: 50 }, (_, index) => `Mục ${index + 1}`);
+    const itemsPerPage = 10;
+    const totalPages = Math.ceil(items.length / itemsPerPage);
+    const itemList = document.querySelector("#item-list");
+    const pageInfo = document.querySelector("#page-info");
+    const pagination = document.querySelector("#pagination");
+    let currentPage = 1;
+
+    function renderPage() {
+      const startIndex = (currentPage - 1) * itemsPerPage;
+      const visibleItems = items.slice(startIndex, startIndex + itemsPerPage);
+
+      itemList.replaceChildren();
+      visibleItems.forEach((item) => {
+        const listItem = document.createElement("li");
+        listItem.textContent = item;
+        itemList.append(listItem);
+      });
+
+      pageInfo.textContent = `Trang ${currentPage} / ${totalPages}`;
+      pagination.replaceChildren();
+
+      for (let page = 1; page <= totalPages; page += 1) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = page;
+        button.setAttribute("aria-label", `Trang ${page}`);
+
+        if (page === currentPage) {
+          button.classList.add("active");
+          button.setAttribute("aria-current", "page");
+        }
+
+        button.addEventListener("click", () => {
+          currentPage = page;
+          renderPage();
+        });
+
+        pagination.append(button);
+      }
+    }
+
+    renderPage();
+  </script>
+</body>
+</html>
